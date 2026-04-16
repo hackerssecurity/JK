@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Home | Secure Auth{% endblock %}
+{% block content %}
+<div class="card hero">
+    <h1>Secure Authentication System</h1>
+    <p class="muted">This Flask project demonstrates secure registration, password hashing, authenticated sessions, idle timeout, account lockout, and attack simulation scripts for a university security project.</p>
+    <div style="margin-top: 18px;">
+        <a class="btn" href="{{ url_for('register') }}">Create Account</a>
+        <a class="btn secondary" href="{{ url_for('login') }}">Sign In</a>
+    </div>
+</div>
+
+<div class="grid" style="margin-top: 20px;">
+    <div class="card">
+        <h3>Password Security</h3>
+        <p class="muted">Passwords are never stored in plaintext. They are hashed using Werkzeug’s secure password hashing.</p>
+    </div>
+    <div class="card">
+        <h3>Session Protection</h3>
+        <p class="muted">Authenticated routes require login, session cookies are hardened, and idle sessions expire automatically.</p>
+    </div>
+    <div class="card">
+        <h3>Account Lockout</h3>
+        <p class="muted">Repeated failed logins trigger a temporary lockout to reduce brute-force risk.</p>
+    </div>
+</div>
+{% endblock %}

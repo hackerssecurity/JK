@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Register | Secure Auth{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 580px; margin: 0 auto;">
+    <h2>Create an Account</h2>
+    <p class="muted small">Password policy: at least 10 characters, with uppercase, lowercase, digit, and special character.</p>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label for="username">Username</label>
+        <input id="username" name="username" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required>
+
+        <label for="confirm_password">Confirm Password</label>
+        <input id="confirm_password" type="password" name="confirm_password" required>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+{% endblock %}

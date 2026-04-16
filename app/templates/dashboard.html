@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Secure Auth{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ current_user.username }}</h1>
+    <p class="muted">This page is protected and only accessible to authenticated users with a valid active session.</p>
+
+    <div class="grid" style="margin-top: 18px;">
+        <div class="card">
+            <h3>Account Info</h3>
+            <p><strong>Email:</strong> {{ current_user.email }}</p>
+            <p><strong>Created:</strong> {{ current_user.created_at }}</p>
+            <p><strong>Last Login:</strong> {{ current_user.last_login_at }}</p>
+        </div>
+        <div class="card">
+            <h3>Security Controls Enabled</h3>
+            <ul>
+                <li>Password hashing</li>
+                <li>CSRF protection on forms</li>
+                <li>Hardened cookies</li>
+                <li>Idle session timeout</li>
+                <li>Temporary account lockout</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
